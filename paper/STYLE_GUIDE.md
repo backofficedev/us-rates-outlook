@@ -1,4 +1,4 @@
-# Report Style Guide (`examples/rates_paper`)
+# Report Style Guide (`us-rates-outlook`)
 
 This report follows the ChartBook Outlook design system implemented in `chartbook_outlook.sty` and `src/chart_style.py`.
 

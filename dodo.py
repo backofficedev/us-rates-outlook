@@ -1,4 +1,4 @@
-"""Build the rates_paper example. This file uses the `doit` Python package.
+"""Build the us-rates-outlook pipeline. This file uses the `doit` Python package.
 
 Six steps: pin what the paper cites, make its results, write the values
 for LaTeX, check every number the paper cites, compile the PDF if TeX is
@@ -66,7 +66,7 @@ def pins_hold(task, values):
 
 
 def task_pin():
-    """Pin the commits of yield_curve and rate_forecast whose results the paper cites"""
+    """Pin the commits of us_treasury_curve and treasury_rate_forecasts whose results the paper cites"""
     return {
         # `mode = "results"`: the pin is a commit, and reads committed files
         # there. `chartbook lock inputs` never moves a pin; `chartbook lock inputs --update` does.

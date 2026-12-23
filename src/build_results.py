@@ -50,7 +50,7 @@ AR1_COLOR, NO_CHANGE_COLOR = cs.NAVY, cs.TEAL
 
 
 def get(part):
-    """One value of rate_forecast's table, as a number."""
+    """One value of treasury_rate_forecasts's table, as a number."""
     return tables.get(f"{EVAL}#{part}").value
 
 
@@ -196,7 +196,7 @@ claims.write(
     },
 )
 
-# Its .tex. Each number is checked against rate_forecast's table, where it comes from.
+# Its .tex. Each number is checked against treasury_rate_forecasts's table, where it comes from.
 def cell(h, part):
     return rf"\cbcheck{{{get(f'h{h}/{part}'):.2f}}}{{{EVAL}\#h{h}/{part}}}"
 
@@ -448,4 +448,4 @@ ax3.legend(loc="lower left")
 fig3_mpl.tight_layout()
 fig3_mpl.savefig(assets.path("chart/ar1_mean_reversion").with_suffix(".png"), metadata={"Software": None})
 
-print("Wrote claims, 3 tables, and 3 charts for rates_paper")
+print("Wrote claims, 3 tables, and 3 charts for us_rates_outlook")

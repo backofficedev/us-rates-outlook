@@ -18,7 +18,7 @@ tex_files = ["paper/main.tex"]
 # Named commands. `chartbook run` pins what this pipeline depends on, if
 # nothing is pinned yet, and then runs `build`.
 [scripts]
-build = "doit"
+build = "uv run doit"
 
 # The pipelines this one cites. `mode = "results"`: only their committed
 # claims and tables are read, from git at the commit chartbook.lock pins.

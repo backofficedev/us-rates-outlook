@@ -29,7 +29,9 @@ The paper is [`paper/main.tex`](paper/main.tex).
 It needs a git checkout of the repository, not a downloaded copy: it reads the other two pipelines from git.
 
 ```bash
-chartbook run
+uv sync
+uv run chartbook trust .
+uv run chartbook run
 ```
 
 That pins the two pipelines it cites, makes the paper's own results, writes the values the paper inputs, checks every number in it, and compiles the PDF where `pdflatex` is installed. Without TeX, the PDF is skipped and the rest is built: ChartBook needs no TeX.

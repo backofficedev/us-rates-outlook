@@ -8,6 +8,8 @@ __pycache__/
 .doit-db.sqlite*
 /chartbook.links.toml
 .DS_Store
+/.venv/
+uv.lock
 
 # The values `chartbook export tex` writes for the paper, and what LaTeX makes
 /paper/chartbook-values.tex

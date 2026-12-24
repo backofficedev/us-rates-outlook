@@ -29,7 +29,6 @@ The paper is [`paper/main.tex`](paper/main.tex).
 It needs a git checkout of the repository, not a downloaded copy: it reads the other two pipelines from git.
 
 ```bash
-uv sync
 uv run chartbook trust .
 uv run chartbook run
 ```

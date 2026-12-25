@@ -126,7 +126,7 @@ claims.write(
     },
 )
 
-# Table 1: one row for each model and horizon, keyed by both
+# One row for each model and horizon, keyed by both
 rows = [
     {"model": model, "horizon": h, "rmse": get(f"h{h}/{rmse}"), "mae": get(f"h{h}/{mae}")}
     for model, rmse, mae in (("ar1", "rmse", "mae"), ("no_change", "rmse_rw", "mae_rw"))
@@ -218,7 +218,7 @@ table_file = tables.path("rmse_by_horizon")
 table_file.parent.mkdir(parents=True, exist_ok=True)
 table_file.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
-# Figure 1: how the error grows with the horizon, against how it would grow
+# How the error grows with the horizon, against how it would grow
 # were daily changes independent (the one-day error times the square root of
 # the horizon). The HTML for the site, a PNG for the paper.
 ar1 = [row["rmse"] for row in rows if row["model"] == "ar1"]
@@ -241,7 +241,7 @@ fig.update_layout(
     legend=dict(orientation="h", y=1.08),
     margin=dict(l=60, r=20, t=40, b=50),
 )
-fig.write_html(assets.path("chart/rmse_by_horizon"), include_plotlyjs="cdn")
+fig.write_html(assets.path("chart/rmse_by_horizon"), include_plotlyjs=True)
 
 png = assets.path("chart/rmse_by_horizon").with_suffix(".png")
 figure, ax = plt.subplots()
@@ -257,7 +257,7 @@ figure.tight_layout()
 # No timestamp in the file: the same numbers draw the same bytes
 figure.savefig(png, metadata={"Software": None})
 
-# Table 2: AR(1) regression estimates by horizon
+# AR(1) regression estimates by horizon
 ar1_rows_csv = [
     {
         "horizon": h,
@@ -301,7 +301,7 @@ ar1_tex = tables.path("ar1_estimates")
 ar1_tex.parent.mkdir(parents=True, exist_ok=True)
 ar1_tex.write_text("\n".join(ar1_lines) + "\n", encoding="utf-8", newline="\n")
 
-# Table 3: End-of-sample curve and 20-day forecast band summary
+# End-of-sample curve and 20-day forecast band summary
 band_summary_rows = [
     {"metric": "ten_year_yield", "value": round(ten_year, 4), "unit": "pct"},
     {"metric": "two_year_yield", "value": round(two_year, 4), "unit": "pct"},
@@ -338,8 +338,7 @@ band_tex = tables.path("forecast_band_summary")
 band_tex.parent.mkdir(parents=True, exist_ok=True)
 band_tex.write_text("\n".join(band_lines) + "\n", encoding="utf-8", newline="\n")
 
-# Figure 2: End-of-sample curve and 20-day forecast band
-TAN_COLOR = "#D9A583"
+# End-of-sample curve and 20-day forecast band
 labels_f2 = ["2Y Yield\n(Dec 31, 2025)", "10Y Yield\n(Dec 31, 2025)", "20-Day AR(1)\nForecast (±2 RMSE)"]
 vals_f2 = [two_year, ten_year, point]
 
@@ -348,7 +347,7 @@ fig2 = go.Figure(
         go.Bar(
             x=["2Y Yield", "10Y Yield"],
             y=[two_year, ten_year],
-            marker_color=[TAN_COLOR, AR1_COLOR],
+            marker_color=[cs.TEAL, cs.NAVY],
             name="End-of-sample yield",
         ),
         go.Scatter(
@@ -368,7 +367,7 @@ fig2.update_layout(
     legend=dict(orientation="h", y=1.08),
     margin=dict(l=60, r=20, t=40, b=50),
 )
-fig2.write_html(assets.path("chart/forecast_band_visual"), include_plotlyjs="cdn")
+fig2.write_html(assets.path("chart/forecast_band_visual"), include_plotlyjs=True)
 
 fig2_mpl, ax2 = plt.subplots()
 ax2.axhspan(fb_low, fb_high, color=cs.TAN_LIGHT, alpha=0.55, zorder=1, label="20-day ±2 RMSE band")
@@ -394,7 +393,7 @@ ax2.legend(loc="upper left")
 fig2_mpl.tight_layout()
 fig2_mpl.savefig(assets.path("chart/forecast_band_visual").with_suffix(".png"), metadata={"Software": None})
 
-# Figure 3: AR(1) slope decay across horizons
+# AR(1) slope decay across horizons
 slopes = [get(f"h{h}/slope") for h in HORIZONS]
 slope_err2 = [2 * get(f"h{h}/slope/se") for h in HORIZONS]
 
@@ -424,7 +423,7 @@ fig3.update_layout(
     legend=dict(orientation="h", y=1.08),
     margin=dict(l=60, r=20, t=40, b=50),
 )
-fig3.write_html(assets.path("chart/ar1_mean_reversion"), include_plotlyjs="cdn")
+fig3.write_html(assets.path("chart/ar1_mean_reversion"), include_plotlyjs=True)
 
 fig3_mpl, ax3 = plt.subplots()
 ax3.axhline(1.0, linestyle="--", linewidth=1.6, color=cs.ORANGE, label="Random walk (slope = 1.0)")

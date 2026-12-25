@@ -10,16 +10,16 @@ This interactive HTML note is the web counterpart to the Outlook PDF report, pul
 
 ## Embedded exhibits
 
-![Table 1: forecast errors by horizon](cb:table/rmse_by_horizon)
+![Forecast errors by horizon](cb:table/rmse_by_horizon)
 
-![Table 2: AR(1) regression estimates by horizon](cb:table/ar1_estimates)
+![AR(1) regression estimates by horizon](cb:table/ar1_estimates)
 
-![Table 3: end-of-sample curve and 20-day forecast band](cb:table/forecast_band_summary)
+![End-of-sample curve and 20-day forecast band](cb:table/forecast_band_summary)
 
-![Figure 1: how the forecast error grows with the horizon](cb:chart/rmse_by_horizon)
+![How the forecast error grows with the horizon](cb:chart/rmse_by_horizon)
 
-![Figure 2: end-of-sample curve and 20-day forecast band](cb:chart/forecast_band_visual)
+![End-of-sample curve and 20-day forecast band](cb:chart/forecast_band_visual)
 
-![Figure 3: AR(1) slope decay across horizons](cb:chart/ar1_mean_reversion)
+![AR(1) slope decay across horizons](cb:chart/ar1_mean_reversion)
 
 ![A band around the twenty-day forecast](cb:claim/forecast_band)

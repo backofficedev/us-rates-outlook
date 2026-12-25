@@ -25,6 +25,6 @@ uv.lock
 /paper/*.toc
 /paper/*.xdv
 
-# A real project COMMITS chartbook.lock. This example cannot: it pins a
-# commit of this repository, and each clone builds the examples at its own.
+# A real project COMMITS chartbook.lock. This tutorial leaves it out, so that each
+# clone pins the newest commits of the two repositories it cites.
 chartbook.lock

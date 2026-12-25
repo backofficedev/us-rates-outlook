@@ -170,7 +170,7 @@ def compile_pdf():
                 return False
         print(f"Wrote paper/{jobname}.pdf")
     if not CATALOG_URL:
-        print("paper/main-proofread.pdf: skipped. Set CHARTBOOK_CATALOG_URL to your catalog's https address to make it, with a link on each number.")
+        print("Optional: set CHARTBOOK_CATALOG_URL to your catalog's https address to also make paper/main-proofread.pdf, with a link on each number.")
     return True
 
 

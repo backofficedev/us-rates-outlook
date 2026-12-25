@@ -21,8 +21,8 @@ The first run asks once whether to trust the folder. To see what was built, open
 |---|---|
 | Paper | `paper/main.pdf`, from [`paper/main.tex`](paper/main.tex). It needs a full LaTeX with `xelatex`; without it the build says so, skips the PDF and makes the rest |
 | Note | The same results as a web page, in `docs/` |
-| Claims | Ten, such as the 20-day forecast band of the 10-year yield, in [`claims/`](claims) |
-| Tables | Forecast errors, regression estimates and the forecast band, in [`tables/`](tables) |
+| Claims | Ten, such as the 20-day forecast band of the 10-year yield, in [`claims/`](https://github.com/backofficedev/us-rates-outlook/tree/main/claims) |
+| Tables | Forecast errors, regression estimates and the forecast band, in [`tables/`](https://github.com/backofficedev/us-rates-outlook/tree/main/tables) |
 | Charts | Forecast error by horizon, the forecast band, and the AR(1) slope by horizon |
 | Fact-check | Every number the paper cites, with its source: `paper/fact-check.xlsx` |
 

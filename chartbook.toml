@@ -97,10 +97,10 @@ depends_on = ["claim/curve_slope", "claim/sub_random_walk_scaling", "claim/forec
 data_path = "./claims/headline_risk_summary.toml"
 tags = ["Forecast", "Summary"]
 
-# Table 1 of the paper: a .tex file the paper inputs, and its numbers in a
+# A table of the paper: a .tex file the paper inputs, and its numbers in a
 # CSV keyed by two columns. `table/rmse_by_horizon#ar1/20/rmse` is one cell.
 [tables.rmse_by_horizon]
-name = "Table 1: forecast errors by horizon"
+name = "Forecast errors by horizon"
 description = "Root mean squared and mean absolute errors of the AR(1) forecast and of no change, at 1, 5 and 20 trading days."
 path = "./_output/rmse_by_horizon.tex"
 data_path = "./tables/rmse_by_horizon.csv"
@@ -110,7 +110,7 @@ depends_on = ["treasury_rate_forecasts:table/forecast_eval"]
 tags = ["Forecast"]
 
 [tables.ar1_estimates]
-name = "Table 2: AR(1) regression estimates by horizon"
+name = "AR(1) regression estimates by horizon"
 description = "Estimated AR(1) intercept, slope, standard errors, and R-squared across 1-, 5-, and 20-day horizons."
 path = "./_output/ar1_estimates.tex"
 data_path = "./tables/ar1_estimates.csv"
@@ -120,17 +120,17 @@ depends_on = ["treasury_rate_forecasts:table/forecast_eval"]
 tags = ["Forecast"]
 
 [tables.forecast_band_summary]
-name = "Table 3: end-of-sample curve and 20-day forecast band"
+name = "End-of-sample curve and 20-day forecast band"
 description = "Summary of the December 31, 2025 Treasury curve and the 20-day two-RMSE forecast interval."
 path = "./_output/forecast_band_summary.tex"
 data_path = "./tables/forecast_band_summary.csv"
 key_cols = ["metric"]
-depends_on = ["us_treasury_curve:claim/curve_at_end", "claim/forecast_band", "claim/mae_to_rmse_ratio"]
+depends_on = ["us_treasury_curve:claim/curve_at_end", "claim/forecast_band"]
 tags = ["Forecast", "Yield Curve"]
 
-# Figure 1: an HTML chart for the site, and a PNG of it for the paper
+# An HTML chart for the site, and a PNG of it for the paper
 [charts.rmse_by_horizon]
-name = "Figure 1: how the forecast error grows with the horizon"
+name = "How the forecast error grows with the horizon"
 description = "Root mean squared error of the AR(1) forecast and of no change, at 1, 5 and 20 trading days, against the one-day error times the square root of the horizon: how it would grow were daily changes independent."
 path = "./_output/rmse_by_horizon.html"
 preview_path = "./_output/rmse_by_horizon.png"
@@ -144,7 +144,7 @@ docs_path = "./docs_src/charts/rmse_by_horizon.md"
 tags = ["Forecast"]
 
 [charts.forecast_band_visual]
-name = "Figure 2: end-of-sample curve and 20-day forecast band"
+name = "End-of-sample curve and 20-day forecast band"
 description = "Comparison of the 2-year and 10-year zero-coupon yields on December 31, 2025 alongside the 20-day AR(1) point forecast and its two-RMSE interval."
 path = "./_output/forecast_band_visual.html"
 preview_path = "./_output/forecast_band_visual.png"
@@ -158,7 +158,7 @@ docs = "Compares the end-of-sample 2-year and 10-year Treasury yields with the 2
 tags = ["Forecast", "Yield Curve"]
 
 [charts.ar1_mean_reversion]
-name = "Figure 3: AR(1) slope decay across horizons"
+name = "AR(1) slope decay across horizons"
 description = "Estimated AR(1) slope coefficient with two-standard-error bands at 1, 5, and 20 trading days, showing mild mean reversion relative to a unit-root random walk."
 path = "./_output/ar1_mean_reversion.html"
 preview_path = "./_output/ar1_mean_reversion.png"

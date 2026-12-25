@@ -18,4 +18,4 @@ This report follows the ChartBook Outlook design system implemented in `chartboo
 ## Print vs. Proofreading Builds
 
 - **Print (`paper/main.pdf`):** Compiled with `\def\cbPrintMode{}` so `\cbLinksfalse` renders all verified numbers in body ink with zero hyperlinks.
-- **Proofreading (`paper/main-proofread.pdf`):** Compiled with `\cbLinkstrue` (and `--catalog-url` in `chartbook export tex`) so every `\cbcheck` number renders in `OutlookOrange` and clicks straight to its catalog record.
+- **Proofreading (`paper/main-proofread.pdf`):** Built only when `CHARTBOOK_CATALOG_URL` is set. Compiled with `\cbLinkstrue` (and `--catalog-url` in `chartbook export tex`) so every `\cbcheck` number renders in `OutlookOrange` and clicks straight to its catalog record.

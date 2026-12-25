@@ -16,13 +16,11 @@ lock inputs` reads them from git at a commit, with no build and no snapshot, and
 
 What this writes:
 
-- two claims of the paper's own, `error_growth` and `forecast_band`
-  (`claims/*.toml`, committed);
-- Table 1, `rmse_by_horizon`: its numbers (`tables/rmse_by_horizon.csv`,
-  committed) and its `.tex` (built);
-- Figure 1, `rmse_by_horizon`: the error by horizon against the square
-  root of the horizon, an HTML chart for the site and a PNG of it for the
-  paper.
+- the paper's own ten claims (`claims/*.toml`, committed);
+- its three tables: their numbers (`tables/*.csv`, committed) and a `.tex`
+  of each (built);
+- its three figures: an HTML chart for the site and a PNG of it for the
+  paper (built).
 """
 
 import csv
@@ -325,14 +323,14 @@ band_lines = [
     r"\toprule",
     r"Indicator & Source Pipeline & Value \\",
     r"\midrule",
-    rf"10-year Treasury yield (Dec 31, 2025) & \texttt{{yield\_curve}} & \cbcheck{{{ten_year:.2f}\%}}{{{CURVE}\#ten_year}} \\",
-    rf"2-year Treasury yield (Dec 31, 2025) & \texttt{{yield\_curve}} & \cbcheck{{{two_year:.2f}\%}}{{{CURVE}\#two_year}} \\",
-    rf"10Y--2Y curve slope & \texttt{{yield\_curve}} & \cbcheck{{{slope_10y_2y * 100:.0f} bps}}{{{CURVE}\#slope_10y_2y}} \\",
+    rf"10-year Treasury yield (Dec 31, 2025) & \texttt{{us\_treasury\_curve}} & \cbcheck{{{ten_year:.2f}\%}}{{{CURVE}\#ten_year}} \\",
+    rf"2-year Treasury yield (Dec 31, 2025) & \texttt{{us\_treasury\_curve}} & \cbcheck{{{two_year:.2f}\%}}{{{CURVE}\#two_year}} \\",
+    rf"10Y--2Y curve slope & \texttt{{us\_treasury\_curve}} & \cbcheck{{{slope_10y_2y * 100:.0f} bps}}{{{CURVE}\#slope_10y_2y}} \\",
     r"\midrule",
-    rf"20-day AR(1) point forecast & \texttt{{rates\_paper}} & \cbcheck{{{point:.2f}\%}}{{claim/forecast_band\#forecast}} \\",
-    rf"Two-RMSE half-width ($\pm 2\,\text{{RMSE}}_{{20}}$) & \texttt{{rates\_paper}} & \cbcheck{{{2 * rmse_20d:.0f} bps}}{{claim/forecast_band\#half_width}} \\",
-    rf"Lower 2-RMSE bound & \texttt{{rates\_paper}} & \cbcheck{{{fb_low:.2f}\%}}{{claim/forecast_band\#low}} \\",
-    rf"Upper 2-RMSE bound & \texttt{{rates\_paper}} & \cbcheck{{{fb_high:.2f}\%}}{{claim/forecast_band\#high}} \\",
+    rf"20-day AR(1) point forecast & \texttt{{us\_rates\_outlook}} & \cbcheck{{{point:.2f}\%}}{{claim/forecast_band\#forecast}} \\",
+    rf"Two-RMSE half-width ($\pm 2\,\text{{RMSE}}_{{20}}$) & \texttt{{us\_rates\_outlook}} & \cbcheck{{{2 * rmse_20d:.0f} bps}}{{claim/forecast_band\#half_width}} \\",
+    rf"Lower 2-RMSE bound & \texttt{{us\_rates\_outlook}} & \cbcheck{{{fb_low:.2f}\%}}{{claim/forecast_band\#low}} \\",
+    rf"Upper 2-RMSE bound & \texttt{{us\_rates\_outlook}} & \cbcheck{{{fb_high:.2f}\%}}{{claim/forecast_band\#high}} \\",
     r"\bottomrule",
     r"\end{tabular}",
 ]
@@ -390,7 +388,7 @@ ax2.errorbar(
 )
 ax2.set_xticks([0, 1, 2])
 ax2.set_xticklabels(labels_f2)
-ax2.set_ylim(3.0, 5.0)
+ax2.set_ylim(3.0, 5.25)  # room for the legend above the band
 cs.percent_axis(ax2, decimals=2)
 ax2.legend(loc="upper left")
 fig2_mpl.tight_layout()

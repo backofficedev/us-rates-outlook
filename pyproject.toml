@@ -1,7 +1,7 @@
 [project]
 name = "us-rates-outlook"
 version = "0.1.0"
-description = "Institutional US Treasury rates outlook with automated LaTeX number verification and audit trails."
+description = "A short LaTeX paper on Treasury yields that cites two other pipelines, with every cited number checked against its source."
 requires-python = ">=3.12"
 dependencies = [
     "chartbook>=0.8.0",
@@ -10,3 +10,10 @@ dependencies = [
     "openpyxl",
     "plotly",
 ]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+testpaths = ["src"]
+pythonpath = ["src"]

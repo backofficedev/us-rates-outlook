@@ -1,73 +1,65 @@
 # US Rates Outlook
 
-A short note on Treasury yields, written in LaTeX, in which every number is tied to the pipeline that made it. ChartBook checks each one when the paper is built—if upstream data moves, the build stops at the line whose number no longer matches.
+A short LaTeX paper on Treasury yields that cites two other ChartBook pipelines and checks every cited number against its source.
 
-## About this project
+## Quickstart
 
-This pipeline has no data of its own. It cites the committed results of two upstream pipelines:
-
-- [`us_treasury_curve`](https://github.com/backofficedev/us-treasury-curve): where the curve stood at the end of the sample (`claim/curve_at_end`).
-- [`treasury_rate_forecasts`](https://github.com/backofficedev/treasury-rate-forecasts): an AR(1) forecast of the 10-year yield and its errors (`table/forecast_eval`).
-
-On [December 31, 2025](cb:us_treasury_curve:claim/curve_at_end#as_of) the 10-year yield was [4.26%](cb:us_treasury_curve:claim/curve_at_end#ten_year), [79 bps](cb:us_treasury_curve:claim/curve_at_end#slope_10y_2y) above the 2-year. At one day the forecast misses by [5.47 bps](cb:treasury_rate_forecasts:table/forecast_eval#h1/rmse), as much as assuming no change. Each of those numbers is a link that ChartBook verifies on every build.
-
-![Table 1: forecast errors by horizon](cb:table/rmse_by_horizon)
-
-![Figure 1: forecast errors by horizon](cb:chart/rmse_by_horizon)
-
-![How far the 10-year yield may move in a month](cb:claim/forecast_band)
-
-The paper is [`paper/main.tex`](paper/main.tex).
-
-## Quick Start
-
-On the first run, `chartbook run` prompts once to trust the folder, pins the two upstream repositories at their committed results, builds the paper's tables and charts, verifies every `\cbcheck` citation, and compiles `paper/main.pdf` (if `xelatex` or `pdflatex` is on `PATH`; otherwise PDF compilation is skipped):
+You need git and [uv](https://docs.astral.sh/uv/).
 
 ```bash
+git clone https://github.com/backofficedev/us-rates-outlook.git
+cd us-rates-outlook
 uv run chartbook run
-uv run chartbook snapshot
+uv run pytest
 ```
 
-If `chartbook` is already installed in your shell, you can omit `uv run`.
+The first run asks once whether to trust the folder. To see what was built, open `docs/index.html` in a browser, and `paper/main.pdf` if you have LaTeX.
 
-## Why `mode = "results"`
+## What it builds
 
-A coauthor editing prose does not need the Fed's data or upstream builds to compile the PDF. In `chartbook.toml`:
+| | |
+|---|---|
+| Paper | `paper/main.pdf`, from [`paper/main.tex`](paper/main.tex). It needs a full LaTeX with `xelatex`; without it the build says so, skips the PDF and makes the rest |
+| Note | The same results as a web page, in `docs/` |
+| Claims | Ten, such as the 20-day forecast band of the 10-year yield, in [`claims/`](claims) |
+| Tables | Forecast errors, regression estimates and the forecast band, in [`tables/`](tables) |
+| Charts | Forecast error by horizon, the forecast band, and the AR(1) slope by horizon |
+| Fact-check | Every number the paper cites, with its source: `paper/fact-check.xlsx` |
 
-```toml
-[dependencies]
-"backofficedev/us_treasury_curve" = { git = "https://github.com/backofficedev/us-treasury-curve", mode = "results" }
-"backofficedev/treasury_rate_forecasts" = { git = "https://github.com/backofficedev/treasury-rate-forecasts", mode = "results" }
-```
+## How the numbers are checked
 
-`mode = "results"` reads only committed claims and tables from git at the commit `chartbook.lock` pins—no upstream build or store snapshot is required.
+This repo has no data of its own and repeats no published table. Its numbers come from the committed results of two other repos:
 
-## What to try
+| Number | In the paper | At the source |
+|---|---|---|
+| 10-year yield, December 31, 2025 | 4.26% | 4.2568 in us-treasury-curve, [`curve_at_end`](https://github.com/backofficedev/us-treasury-curve/blob/main/claims/curve_at_end.toml) |
+| 10-year minus 2-year yield | 79 bps | 0.7851 percentage points, same file |
+| Forecast error (RMSE), 1 day ahead | 5.47 bps | 5.47 in treasury-rate-forecasts, [`forecast_eval`](https://github.com/backofficedev/treasury-rate-forecasts/blob/main/tables/forecast_eval.toml) |
+| 20-day forecast band | 3.78% to 4.74% | computed here from both |
+
+- In the paper, `\cbcheck{4.26\%}{us_treasury_curve:claim/curve_at_end\#ten_year}` ties a number to its source. The build stops if they differ.
+- [`src/test_results.py`](src/test_results.py) recomputes every claim and table from the two sources.
+- `uv run chartbook audit` shows what each claim rests on and who reviewed it.
+
+`mode = "results"` in [`chartbook.toml`](chartbook.toml) means only the committed claims and tables of the other repos are read, from GitHub, so you do not build them. `chartbook.lock` records which commits; commit it in your own project, only this tutorial leaves it out of git.
+
+### Try it
+
+After the quickstart, make a number wrong. On line 91 of `paper/main.tex`, change `4.26\%` to `4.30\%`, then run:
 
 ```bash
-uv run chartbook run --check                 # every link, embed, \cbcheck, and review rule
-uv run chartbook claims check-tex            # verify the paper's numbers alone
-uv run chartbook audit                       # each claim and table, its reviews, and upstream cone
-uv run chartbook audit --impact treasury_rate_forecasts:table/forecast_eval
-uv run chartbook tables show table/rmse_by_horizon
-uv run chartbook claims get claim/forecast_band#half_width --as pp
+uv run chartbook claims check-tex
 ```
 
-Try changing `4.26\%` to `4.30\%` in `paper/main.tex` (`\cbcheck{4.26\%}{us_treasury_curve:claim/curve_at_end\#ten_year}`) and run `chartbook claims check-tex`: ChartBook names the exact line and expected value.
+It fails, naming the line, `paper/main.tex:91`, and the right value: `prose wrote '4.30\%', expected 4.26 pct`. Undo it with `git checkout paper/main.tex`.
 
-## Reviews and updating pins
+## The tutorial
 
-`[[policy.reviews]]` in `chartbook.toml` requires a current human `definition` review for every claim cited by the paper (recorded in `reviews/` with `chartbook review add`).
+Four small repositories that show how ChartBook projects fit together:
 
-When upstream repositories commit updated results, nothing here moves until you run:
+- [us-macro-indicators](https://github.com/backofficedev/us-macro-indicators): charts and notebooks from FRED. It stands alone.
+- [us-treasury-curve](https://github.com/backofficedev/us-treasury-curve): the Treasury yield curve and short-term funding rates.
+- [treasury-rate-forecasts](https://github.com/backofficedev/treasury-rate-forecasts): forecasts of the 10-year yield, made from the snapshot of `us-treasury-curve`.
+- [us-rates-outlook](https://github.com/backofficedev/us-rates-outlook) (this repo): a paper that cites the committed results of `us-treasury-curve` and `treasury-rate-forecasts`.
 
-```bash
-uv run chartbook lock inputs --update
-uv run chartbook run
-```
-
-If a build rewrites `claims/*.toml` or `tables/*.csv`, review the `git diff` and commit the updated results before running `chartbook snapshot`.
-
-## A note on `chartbook.lock`
-
-In your own project, **commit `chartbook.lock`**. This tutorial repo git-ignores it so each clone can pin freshly built upstream commits cleanly.
+To go through all four, see [Explore a Catalog](https://backofficedev.github.io/chartbook/tutorials/explore-a-catalog.html).

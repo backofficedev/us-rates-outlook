@@ -31,8 +31,8 @@
 \begin{introblock}
 
 Every number, table, and chart in this report is wired directly to pinned
-upstream pipelines (\texttt{yield\_curve} and \texttt{rate\_forecast})
-through ChartBook. Nothing is typed from memory or copied by hand across
+upstream pipelines (\texttt{us\_treasury\_curve} and
+\texttt{treasury\_rate\_forecasts}) through ChartBook. Nothing is typed from memory or copied by hand across
 folders.
 
 When an upstream dataset refreshes, \texttt{chartbook run --check}
@@ -40,10 +40,10 @@ verifies every inline claim and \LaTeX{} citation against the stored
 values to the exact precision written in the prose, and stops the build
 if any sentence drifts out of date.
 
-The same source produces both a clean print PDF (\texttt{main.pdf}) and
-a hyperlinked proofreading PDF (\texttt{main-proofread.pdf}) whose
-orange numbers click straight into the ChartBook catalog, alongside an
-HTML fact-check note and optional Excel workbook.
+The same source produces this report, an HTML fact-check note and an
+Excel workbook. Given the address of a ChartBook catalog, it also
+produces a proofreading PDF (\texttt{main-proofread.pdf}) in which each
+checked number links to its page in the catalog.
 
 \end{introblock}
 
@@ -63,7 +63,7 @@ demo report:\par}
 \begin{keytakeaways}
   \takeaway{A positively sloped Treasury curve}
     {At the end of the sample, the 10-year zero-coupon Treasury yield
-     sat 79 basis points above the 2-year yield, providing the baseline
+     sat \cbcheck{79 basis points}{us_treasury_curve:claim/curve_at_end\#slope_10y_2y} above the 2-year yield, providing the baseline
      for the 20-day forecast (Exhibits~\ref{exh:band-table}
      and~\ref{exh:band-chart}).}
   \takeaway{Random-walk parity at short horizons}
@@ -97,7 +97,7 @@ two maturities.}
 
 These figures come directly from the Federal Reserve's zero-coupon yield
 estimates (G\"urkaynak, Sack, and Wright, 2007), ingested and documented
-by the \texttt{yield\_curve} pipeline and pinned in \texttt{chartbook.lock}
+by the \texttt{us\_treasury\_curve} pipeline and pinned in \texttt{chartbook.lock}
 via \texttt{mode = "results"}. Exhibit~\ref{exh:band-table} pairs those
 upstream curve levels with the twenty-day forecast band computed in this
 report.
@@ -109,7 +109,7 @@ report.
 \begin{outlooktable}
   {End-of-sample Treasury curve and 20-day forecast band}
   {Yields and interval bounds in percent; slope and half-width in basis points}
-  {Sources: \texttt{yield\_curve} and \texttt{rates\_paper} pipelines.}
+  {Sources: \texttt{us\_treasury\_curve} and \texttt{us\_rates\_outlook} pipelines.}
   \label{exh:band-table}
   \cbtable{forecast_band_summary}
 \end{outlooktable}
@@ -142,8 +142,8 @@ interval beside the end-of-sample 2-year and 10-year yields.
 \begin{outlookfigure}
   {Treasury curve baseline and 20-day forecast interval}
   {2-year and 10-year yields vs.\ 20-day AR(1) point forecast ($\pm 2\,\text{RMSE}$), percent}
-  {Sources: Federal Reserve Board; \texttt{yield\_curve} and
-   \texttt{rates\_paper} pipelines.}
+  {Sources: Federal Reserve Board; \texttt{us\_treasury\_curve} and
+   \texttt{us\_rates\_outlook} pipelines.}
   \label{exh:band-chart}
   \cbchart[width=0.82\linewidth]{forecast_band_visual}
 \end{outlookfigure}
@@ -155,7 +155,7 @@ interval beside the end-of-sample 2-year and 10-year yields.
 
 \begin{outlookcolumns}
 
-The \texttt{rate\_forecast} pipeline regresses the 10-year yield $h$
+The \texttt{treasury\_rate\_forecasts} pipeline regresses the 10-year yield $h$
 trading days ahead on today's yield using the first 80\% of the sample
 and evaluates forecasts on the remaining 20\%. At a one-day horizon, the
 estimated slope is \cbval{treasury_rate_forecasts:table/forecast_eval}{h1/slope}
@@ -178,7 +178,7 @@ change, with an MAE-to-RMSE ratio of
   {Forecast errors of the 10-year yield by horizon}
   {Root mean squared error and mean absolute error, basis points}
   {Sources: Federal Reserve Board (G\"urkaynak, Sack \& Wright, 2007);
-   \texttt{rate\_forecast} and \texttt{rates\_paper} pipelines.}
+   \texttt{treasury\_rate\_forecasts} and \texttt{us\_rates\_outlook} pipelines.}
   \label{exh:rmse-table}
   \cbtable{rmse_by_horizon}
 \end{outlooktable}
@@ -209,8 +209,8 @@ showing the small but steady gap opening by twenty trading days.
 \begin{outlookfigure}
   {Forecast errors grow more slowly than under a random walk}
   {Root mean squared error (bps) vs.\ one-day error $\times \sqrt{h}$}
-  {Sources: Federal Reserve Board; \texttt{rate\_forecast} and
-   \texttt{rates\_paper} pipelines.}
+  {Sources: Federal Reserve Board; \texttt{treasury\_rate\_forecasts} and
+   \texttt{us\_rates\_outlook} pipelines.}
   \label{exh:rmse-chart}
   \cbchart[width=0.82\linewidth]{rmse_by_horizon}
 \end{outlookfigure}
@@ -224,11 +224,13 @@ showing the small but steady gap opening by twenty trading days.
 
 To see why forecast error grows slightly below the $\sqrt{h}$ benchmark,
 Exhibit~\ref{exh:ar1-table} reports the full AR(1) estimates from
-\texttt{rate\_forecast} across 1-, 5-, and 20-day horizons. Every cell
+\texttt{treasury\_rate\_forecasts} across 1-, 5-, and 20-day horizons. Every cell
 in the table is verified against the upstream model evaluation table.
 
-\callout{The estimated slope $\hat{\phi}_h$ moves from 0.9998 at one day
-to 0.9990 at five days and 0.9956 at twenty trading days, while
+\callout{The estimated slope $\hat{\phi}_h$ moves from
+\cbcheck{0.9998}{treasury_rate_forecasts:table/forecast_eval\#h1/slope} at one day to
+\cbcheck{0.9990}{treasury_rate_forecasts:table/forecast_eval\#h5/slope} at five days and
+\cbcheck{0.9956}{treasury_rate_forecasts:table/forecast_eval\#h20/slope} at twenty trading days, while
 $R^2$ remains above 0.985.} High persistence keeps short-horizon
 forecasts close to no change, even as gentle mean reversion accumulates
 over longer horizons.
@@ -240,7 +242,7 @@ over longer horizons.
 \begin{outlooktable}
   {AR(1) regression estimates across horizons}
   {Intercept, slope, standard errors, and $R^2$ on the 80\% estimation sample}
-  {Sources: \texttt{rate\_forecast} pipeline (\texttt{table/forecast\_eval}).}
+  {Sources: \texttt{treasury\_rate\_forecasts} pipeline (\texttt{table/forecast\_eval}).}
   \label{exh:ar1-table}
   \cbtable{ar1_estimates}
 \end{outlooktable}
@@ -270,7 +272,7 @@ the PDF.
 \begin{outlookfigure}
   {AR(1) slope separates below unity at the twenty-day horizon}
   {Estimated slope coefficient $\hat{\phi}_h$ ($\pm 2\,\text{SE}$) vs.\ random walk}
-  {Sources: \texttt{rate\_forecast} and \texttt{rates\_paper} pipelines.}
+  {Sources: \texttt{treasury\_rate\_forecasts} and \texttt{us\_rates\_outlook} pipelines.}
   \label{exh:ar1-chart}
   \cbchart[width=0.82\linewidth]{ar1_mean_reversion}
 \end{outlookfigure}
@@ -284,15 +286,14 @@ the PDF.
 
 \begin{introblock}
 
-Built from the public \texttt{examples/} catalog (\texttt{yield\_curve},
-\texttt{rate\_forecast}, and \texttt{rates\_paper}) using ChartBook's
-\texttt{chartbook\_outlook.sty} template.
+Built from the public tutorial pipelines \texttt{us\_treasury\_curve},
+\texttt{treasury\_rate\_forecasts}, and \texttt{us\_rates\_outlook},
+with the \texttt{chartbook\_outlook.sty} template.
 
-Run \texttt{doit} in \texttt{examples/rates\_paper/} to reproduce all
-three tables, three figures, inline claim checks, the HTML note and
-fact-check summary, the Excel workbook (\texttt{fact-check.xlsx}), and
-both the print (\texttt{main.pdf}) and proofreading
-(\texttt{main-proofread.pdf}) PDFs.
+Run \texttt{uv run chartbook run} in the \texttt{us-rates-outlook}
+repository to reproduce all three tables, three figures, inline claim
+checks, the HTML note and fact-check summary, the Excel workbook
+(\texttt{fact-check.xlsx}), and the PDF (\texttt{main.pdf}).
 
 \end{introblock}
 

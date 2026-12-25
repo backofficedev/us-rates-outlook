@@ -1,7 +1,7 @@
 [project]
 requires_chartbook = ">=0.8.0"
 name = "US Rates Outlook"
-description = "Institutional US Treasury rates outlook with automated LaTeX number verification and audit trails."
+description = "A short LaTeX paper on Treasury yields that cites two other pipelines, with every cited number checked against its source."
 contributors = [
     "Jeremy Bejarano",
 ]

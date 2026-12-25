@@ -1,5 +1,5 @@
 [project]
-requires_chartbook = ">=0.8.0.dev0"
+requires_chartbook = ">=0.8.0"
 name = "US Rates Outlook"
 description = "Institutional US Treasury rates outlook with automated LaTeX number verification and audit trails."
 contributors = [

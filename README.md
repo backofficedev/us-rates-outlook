@@ -4,12 +4,18 @@ A short LaTeX paper on Treasury yields that cites two other ChartBook pipelines 
 
 ## Quickstart
 
-You need git and [uv](https://docs.astral.sh/uv/).
+You need git and [uv](https://docs.astral.sh/uv/). Install the `chartbook` command once, for every project:
+
+```bash
+uv tool install chartbook-cli
+```
+
+Then build this one:
 
 ```bash
 git clone https://github.com/backofficedev/us-rates-outlook.git
 cd us-rates-outlook
-uv run chartbook run
+chartbook run
 uv run pytest
 ```
 
@@ -39,7 +45,7 @@ This repo has no data of its own and repeats no published table. Its numbers com
 
 - In the paper, `\cbcheck{4.26\%}{us_treasury_curve:claim/curve_at_end\#ten_year}` ties a number to its source. The build stops if they differ.
 - [`src/test_results.py`](src/test_results.py) recomputes every claim and table from the two sources.
-- `uv run chartbook audit` shows what each claim rests on and who reviewed it.
+- `chartbook audit` shows what each claim rests on and who reviewed it.
 
 `mode = "results"` in [`chartbook.toml`](chartbook.toml) means only the committed claims and tables of the other repos are read, from GitHub, so you do not build them. `chartbook.lock` records which commits; commit it in your own project, only this tutorial leaves it out of git.
 
@@ -48,7 +54,7 @@ This repo has no data of its own and repeats no published table. Its numbers com
 After the quickstart, make a number wrong. On line 91 of `paper/main.tex`, change `4.26\%` to `4.30\%`, then run:
 
 ```bash
-uv run chartbook claims check-tex
+chartbook claims check-tex
 ```
 
 It fails, naming the line, `paper/main.tex:91`, and the right value: `prose wrote '4.30\%', expected 4.26 pct`. Undo it with `git checkout paper/main.tex`.

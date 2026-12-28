@@ -1,5 +1,5 @@
 [project]
-requires_chartbook = ">=0.8.0"
+requires_chartbook = ">=0.9.0"
 name = "US Rates Outlook"
 description = "A short LaTeX paper on Treasury yields that cites two other pipelines, with every cited number checked against its source."
 contributors = [

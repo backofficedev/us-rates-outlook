@@ -10,7 +10,6 @@ import csv
 import json
 import math
 import subprocess
-import sys
 from pathlib import Path
 
 import pytest
@@ -30,7 +29,7 @@ def built():
     missing = [name for name in needed if not (ROOT / name).is_file()]
     if missing:
         # One message, not one for each test
-        pytest.exit(f"Not built yet ({', '.join(missing)} missing). Run `uv run chartbook run` first.", returncode=1)
+        pytest.exit(f"Not built yet ({', '.join(missing)} missing). Run `chartbook run` first.", returncode=1)
 
 
 def curve(part, unit=None):
@@ -207,24 +206,25 @@ def test_claims_are_dated_by_the_curve(name):
 def check_tex(*args):
     """What `chartbook claims check-tex --json` finds, and its exit code."""
     done = subprocess.run(
-        [sys.executable, "-c", "from chartbook.cli import main; main()", "claims", "check-tex", "--json", *map(str, args)],
+        ["chartbook", "claims", "check-tex", "--json", *map(str, args)],
         cwd=ROOT,
         capture_output=True,
         text=True,
         encoding="utf-8",
     )
     assert done.stdout.strip(), done.stderr
-    return json.loads(done.stdout), done.returncode
+    return json.loads(done.stdout)["result"], done.returncode
 
 
 def test_every_number_the_paper_cites_is_right():
-    found, code = check_tex()
-    bad = [f"{Path(c['file']).name}:{c['line']}: {c['message']}" for c in found if not c["ok"] or c["unchecked"]]
-    assert not bad and code == 0, "\n".join(bad)
+    checked, code = check_tex()
+    found = checked["citations"]
+    bad = [f"{Path(c['file']).name}:{c['line']}: {c['message']}" for c in found if not c["passed"] or c["unchecked"]]
+    assert not bad and checked["passed"] and code == 0, "\n".join(bad)
     # The paper's own citations, and those in the three tables it reads in
     files = {Path(c["file"]).name for c in found}
     assert files >= {"main.tex", "rmse_by_horizon.tex", "ar1_estimates.tex", "forecast_band_summary.tex"}
-    in_paper = [c for c in found if Path(c["file"]).name == "main.tex" and c["kind"] == "cbcheck"]
+    in_paper = [c for c in found if Path(c["file"]).name == "main.tex" and c["macro"] == "cbcheck"]
     assert len(in_paper) == PAPER.read_text(encoding="utf-8").count(r"\cbcheck{")
 
 
@@ -235,9 +235,9 @@ def test_a_wrong_number_is_caught(tmp_path):
     assert right in text
     copy = tmp_path / "main.tex"
     copy.write_text(text.replace(right, wrong), encoding="utf-8")
-    found, code = check_tex("--no-follow-inputs", copy)
-    bad = [c for c in found if not c["ok"]]
-    assert code != 0 and len(bad) == 1
+    checked, code = check_tex("--no-follow-inputs", copy)
+    bad = [c for c in checked["citations"] if not c["passed"]]
+    assert code != 0 and not checked["passed"] and len(bad) == 1
     assert "expected 4.26 pct" in bad[0]["message"]
 
 

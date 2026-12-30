@@ -35,6 +35,8 @@ PROOFREAD_PDF = Path("./paper/main-proofread.pdf")
 #: The address of your catalog, for links in the proofreading PDF and the fact-check workbook. Not set: no links.
 CATALOG_URL = os.environ.get("CHARTBOOK_CATALOG_URL", "").strip()
 LINKS = f" --catalog-url {CATALOG_URL}" if CATALOG_URL else ""
+#: In the proofreading PDF each linked number is underlined, so that a reader sees what to click
+UNDERLINE = " --underline-links" if CATALOG_URL else ""
 CLAIMS = [
     "band_asymmetry_check",
     "curve_slope",
@@ -105,10 +107,10 @@ def task_export_tex():
     return {
         # It reads the paper too: a value of another pipeline is exported
         # where the paper cites it, with \\cbval or \\cbcheck
-        "actions": [f"chartbook export tex {EXPORT}{LINKS}"],
+        "actions": [f"chartbook export tex {EXPORT}{LINKS}{UNDERLINE}"],
         "file_dep": ["./chartbook.toml", LOCK_FILE, PAPER, *RESULTS, *EXHIBITS],
         "targets": [EXPORT],
-        "uptodate": [config_changed({"catalog_url": CATALOG_URL})],
+        "uptodate": [config_changed({"catalog_url": CATALOG_URL, "underline": UNDERLINE})],
     }
 
 

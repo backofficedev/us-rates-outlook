@@ -247,8 +247,3 @@ def test_what_the_paper_says_in_words():
     # "At one and five days, the confidence band straddles 1.0; by twenty days, the estimate separates"
     assert all(slope[h] - two_se[h] < 1 < slope[h] + two_se[h] for h in (1, 5))
     assert slope[20] + two_se[20] < 1
-    # "R^2 remains above 0.985"
-    assert min(forecast(f"h{h}/r2") for h in HORIZONS) > 0.985
-    # The title "The 20-day forecast band spans 95.2 basis points" cannot hold a \cbcheck
-    span = claims.get("claim/band_asymmetry_check#span_bps", project_dir=ROOT).value
-    assert rf"\section{{The 20-day forecast band spans {span} basis points}}" in PAPER.read_text(encoding="utf-8")

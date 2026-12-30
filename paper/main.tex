@@ -117,11 +117,11 @@ report.
 \clearpage
 
 %% ------------------------------------------------ 02
-\section{The 20-day forecast band spans 95.2 basis points}
+\section{The 20-day forecast band spans \cbcheck{95.2}{claim/band_asymmetry_check\#span_bps} basis points}
 
 \begin{outlookcolumns}
 
-Starting from \num[round-mode=places, round-precision=2]{\cbval{claim/forecast_band}{ten_year}}\%
+Starting from \cbcheck{4.26\%}{claim/forecast_band\#ten_year}
 at the end of the sample, the twenty-day AR(1) point forecast is
 \cbcheck{4.26\%}{claim/forecast_band\#forecast}. Two root mean squared
 errors on either side,
@@ -158,8 +158,8 @@ interval beside the end-of-sample 2-year and 10-year yields.
 The \texttt{treasury\_rate\_forecasts} pipeline regresses the 10-year yield $h$
 trading days ahead on today's yield using the first 80\% of the sample
 and evaluates forecasts on the remaining 20\%. At a one-day horizon, the
-estimated slope is \cbval{treasury_rate_forecasts:table/forecast_eval}{h1/slope}
-(standard error \cbval{treasury_rate_forecasts:table/forecast_eval}{h1/slope/se}):
+estimated slope is \cbcheck{0.9998}{treasury_rate_forecasts:table/forecast_eval\#h1/slope}
+(standard error \cbcheck{0.0002}{treasury_rate_forecasts:table/forecast_eval\#h1/slope/se}):
 daily Treasury yields behave nearly like a random walk.
 
 \callout{At one trading day, the AR(1) forecast and no change miss by the
@@ -231,7 +231,7 @@ in the table is verified against the upstream model evaluation table.
 \cbcheck{0.9998}{treasury_rate_forecasts:table/forecast_eval\#h1/slope} at one day to
 \cbcheck{0.9990}{treasury_rate_forecasts:table/forecast_eval\#h5/slope} at five days and
 \cbcheck{0.9956}{treasury_rate_forecasts:table/forecast_eval\#h20/slope} at twenty trading days, while
-$R^2$ remains above 0.985.} High persistence keeps short-horizon
+$R^2$ is still \cbcheck{0.986}{treasury_rate_forecasts:table/forecast_eval\#h20/r2} there.} High persistence keeps short-horizon
 forecasts close to no change, even as gentle mean reversion accumulates
 over longer horizons.
 

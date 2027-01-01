@@ -57,7 +57,7 @@ After the quickstart, make a number wrong. On line 91 of `paper/main.tex`, chang
 chartbook claims check-tex
 ```
 
-It fails, naming the line, `paper/main.tex:91`, and the right value: `prose wrote '4.30\%', expected 4.26 pct`. Undo it with `git checkout paper/main.tex`.
+It fails, naming the line, `paper/main.tex:91`, and the right value: `the text says '4.30\%', the data says '4.26\%'`. Undo it with `git checkout paper/main.tex`.
 
 ## The tutorial
 
@@ -68,4 +68,4 @@ Four small repositories that show how ChartBook projects fit together:
 - [treasury-rate-forecasts](https://github.com/backofficedev/treasury-rate-forecasts): forecasts of the 10-year yield, made from the snapshot of `us-treasury-curve`.
 - [us-rates-outlook](https://github.com/backofficedev/us-rates-outlook) (this repo): a paper that cites the committed results of `us-treasury-curve` and `treasury-rate-forecasts`.
 
-To go through all four, see [Explore a Catalog](https://backofficedev.github.io/chartbook/tutorials/explore-a-catalog.html).
+To go through them step by step, see the tutorial [Three Projects, One Catalog](https://backofficedev.github.io/chartbook/tutorials/explore-a-catalog.html).

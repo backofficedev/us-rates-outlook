@@ -238,7 +238,7 @@ def test_a_wrong_number_is_caught(tmp_path):
     checked, code = check_tex("--no-follow-inputs", copy)
     bad = [c for c in checked["citations"] if not c["passed"]]
     assert code != 0 and not checked["passed"] and len(bad) == 1
-    assert "expected 4.26 pct" in bad[0]["message"]
+    assert r"the data says '4.26\%'" in bad[0]["message"]
 
 
 def test_what_the_paper_says_in_words():

@@ -14,3 +14,13 @@ reviewer = "jeremy"
 reviewer_type = "human"
 verdict = "approved"
 reviewed_at = "2026-12-23T23:37:31Z"
+[[review]]
+asset = "claim/curve_slope"
+target_hash = "sha256:8ec5db69c32d2780a1b15f1b249f666410a2236e86ef914bf8ec60881a255903"
+scope = "method"
+reviewed_definition = {data_format = "toml", depends_on = ["us_treasury_curve:claim/curve_at_end"]}
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-23T23:37:31Z"
+carried_from = "the definition review of sha256:1e5bc36e30334504f8db12966c7f1cea98cddf0050020917998cf7ae06320216"

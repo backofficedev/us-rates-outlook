@@ -6,3 +6,13 @@ reviewer = "jeremy"
 reviewer_type = "human"
 verdict = "approved"
 reviewed_at = "2026-12-14T05:34:18Z"
+[[review]]
+asset = "claim/headline_risk_summary"
+target_hash = "sha256:009c89437bc9307b501b7cea15628af34db3e13c045c9192324e9d54fa26f3fb"
+scope = "method"
+reviewed_definition = {data_format = "toml", depends_on = ["claim/curve_slope", "claim/forecast_band", "claim/sub_random_walk_scaling"]}
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T05:34:18Z"
+carried_from = "the definition review of sha256:e22ae31f529bb1475e193ae9ad0ff1376d575dab77b5c7cbbe06619e05efdad5"

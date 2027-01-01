@@ -6,3 +6,13 @@ reviewer = "jeremy"
 reviewer_type = "human"
 verdict = "approved"
 reviewed_at = "2026-12-14T05:34:17Z"
+[[review]]
+asset = "claim/band_asymmetry_check"
+target_hash = "sha256:2092eb9ca6a12054f9920d12e1eddd47a8dc34c6efd857f29e9379cbf96bdd86"
+scope = "method"
+reviewed_definition = {data_format = "toml", depends_on = ["claim/curve_slope", "claim/forecast_band", "claim/long_horizon_accuracy"]}
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T05:34:17Z"
+carried_from = "the definition review of sha256:3cef02148f4aea781c2873721b884b0b9e33dfd645b568f743810f95a8b4441d"

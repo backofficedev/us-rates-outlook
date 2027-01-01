@@ -14,3 +14,13 @@ reviewer = "jeremy"
 reviewer_type = "human"
 verdict = "approved"
 reviewed_at = "2026-12-23T23:37:31Z"
+[[review]]
+asset = "claim/long_horizon_accuracy"
+target_hash = "sha256:b342524c1b6c2aacf61eae4ef37a5a9f1f9ab42670fd7ef6db8205ad1434a18a"
+scope = "method"
+reviewed_definition = {data_format = "toml", depends_on = ["treasury_rate_forecasts:table/forecast_eval"]}
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-23T23:37:31Z"
+carried_from = "the definition review of sha256:ee9d10dea840affc642ee52f722ccb3ae5e9cd60660082099b306cde4a658b57"
